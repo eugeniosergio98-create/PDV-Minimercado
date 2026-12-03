@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | PDV Mercantil Cruzeiro Frios</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <header class="login-header">
+                <h1>PDV - Mercantil Cruzeiro Frios</h1>
+                <p>Sistema de gerenciamento/vendas</p>
+            </header>
+
+            <form id="formLogin">
+
+                <div class="form-group">
+                    <label for="usuario">Usuário</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="btnEntrar">
+                    Entrar
+                </button>
+
+                <p id="mensagem" role="status"></p>
+
+            </form>
+
+            <footer class="login-footer">
+                <p>PDV - Mercantil Cruzeiro Frios © 2026</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
