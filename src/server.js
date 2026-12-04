@@ -5,6 +5,10 @@ const helmet = require('helmet');
 const path = require('path');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
+const {
+    exigirAutenticacao,
+    exigirPerfil
+} = require('./middlewares/autenticacao');
 
 const { sql, conectarBanco } = require('./database');
 
@@ -154,6 +158,80 @@ app.post('/api/login', async (req, res) => {
         });
     }
 });
+
+// Consulta os dados do usuário autenticado
+app.get('/api/sessao', exigirAutenticacao, (req, res) => {
+
+    res.json({
+        autenticado: true,
+        usuario: req.session.usuario
+    });
+
+});
+
+// TESTES DE PERMISSÃO DOS PERFIS
+
+// Administrador - perfil 1
+app.get('/api/teste/administrador',
+    exigirAutenticacao,
+    exigirPerfil(1),
+    (req, res) => {
+        res.json({
+            acesso: 'Permitido',
+            perfil: 'Administrador'
+        });
+    }
+);
+
+// Operador de caixa - perfil 2
+app.get('/api/teste/operador',
+    exigirAutenticacao,
+    exigirPerfil(2),
+    (req, res) => {
+        res.json({
+            acesso: 'Permitido',
+            perfil: 'Operador de caixa'
+        });
+    }
+);
+
+// Estoquista - perfil 3
+app.get('/api/teste/estoquista',
+    exigirAutenticacao,
+    exigirPerfil(3),
+    (req, res) => {
+        res.json({
+            acesso: 'Permitido',
+            perfil: 'Estoquista'
+        });
+    }
+);
+
+// Gerente - perfil 4
+app.get('/api/teste/gerente',
+    exigirAutenticacao,
+    exigirPerfil(4),
+    (req, res) => {
+        res.json({
+            acesso: 'Permitido',
+            perfil: 'Gerente'
+        });
+    }
+);
+
+// Financeiro - perfil 5
+app.get('/api/teste/financeiro',
+    exigirAutenticacao,
+    exigirPerfil(5),
+    (req, res) => {
+        res.json({
+            acesso: 'Permitido',
+            perfil: 'Financeiro'
+        });
+    }
+);
+
+
 
 // Inicia o servidor
 app.listen(PORT, () => {
