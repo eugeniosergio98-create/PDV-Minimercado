@@ -3,16 +3,32 @@ require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
 const path = require('path');
+const session = require('express-session');
+const bcrypt = require('bcryptjs');
 
-const { conectarBanco } = require('./database');
+const { sql, conectarBanco } = require('./database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Proteções e configurações básicas
 app.use(helmet());
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Configuração das sessões
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'chave-temporaria-desenvolvimento',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 30 * 60 * 1000
+    }
+}));
 
 // Disponibiliza os arquivos da pasta public
 app.use(express.static(path.join(__dirname, '..', 'public')));
@@ -43,6 +59,98 @@ app.get('/api/status-banco', async (req, res) => {
         res.status(500).json({
             status: 'Erro na conexão',
             mensagem: 'Não foi possível acessar o banco de dados.'
+        });
+    }
+});
+
+// Rota de autenticação do usuário
+app.post('/api/login', async (req, res) => {
+
+    const { usuario, senha } = req.body;
+
+    if (!usuario || !senha) {
+        return res.status(400).json({
+            mensagem: 'Informe o usuário e a senha.'
+        });
+    }
+
+    try {
+        const pool = await conectarBanco();
+
+        const resultado = await pool.request()
+            .input('login', sql.VarChar(50), usuario.trim())
+            .query(`
+                SELECT
+                    U.id_usuario,
+                    U.nome_usuario,
+                    U.login,
+                    U.senha_hash,
+                    U.id_perfil,
+                    P.nome_perfil
+                FROM dbo.USUARIO U
+                INNER JOIN dbo.PERFIL P
+                    ON P.id_perfil = U.id_perfil
+                WHERE U.login = @login
+                  AND U.ativo = 1
+                  AND P.ativo = 1;
+            `);
+
+        if (resultado.recordset.length === 0) {
+            return res.status(401).json({
+                mensagem: 'Usuário ou senha inválidos.'
+            });
+        }
+
+        const dadosUsuario = resultado.recordset[0];
+
+        const senhaValida = await bcrypt.compare(
+            senha,
+            dadosUsuario.senha_hash
+        );
+
+        if (!senhaValida) {
+            return res.status(401).json({
+                mensagem: 'Usuário ou senha inválidos.'
+            });
+        }
+
+        req.session.regenerate((erro) => {
+
+            if (erro) {
+                return res.status(500).json({
+                    mensagem: 'Não foi possível iniciar a sessão.'
+                });
+            }
+
+            req.session.usuario = {
+                id_usuario: dadosUsuario.id_usuario,
+                nome_usuario: dadosUsuario.nome_usuario,
+                login: dadosUsuario.login,
+                id_perfil: dadosUsuario.id_perfil,
+                nome_perfil: dadosUsuario.nome_perfil
+            };
+
+            req.session.save((erroSalvar) => {
+
+                if (erroSalvar) {
+                    return res.status(500).json({
+                        mensagem: 'Não foi possível salvar a sessão.'
+                    });
+                }
+
+                return res.json({
+                    mensagem: 'Login realizado com sucesso!',
+                    usuario: req.session.usuario
+                });
+
+            });
+        });
+
+    } catch (erro) {
+        console.error('Erro no login:', erro.message);
+
+        return res.status(500).json({
+            mensagem: 'Erro interno ao realizar o login.'
         });
     }
 });
