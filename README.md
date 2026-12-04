@@ -2,4 +2,6 @@
 
 <H2 align="center">Projeto em desenvolvimento</H2>
 
-<img src="https://github.com/eugeniosergio98-create/PDV-Minimercado/blob/master/Public/imagem_entrada.jpg" rel="login" />
+<div align="center">
+<img src="https://github.com/eugeniosergio98-create/PDV-Minimercado/blob/master/Public/imagem_entrada.jpg" rel="login"/>
+</div>
