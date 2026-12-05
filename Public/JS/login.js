@@ -64,6 +64,9 @@ formLogin.addEventListener('submit', async function (event) {
         // Limpa a senha após o login
         campoSenha.value = '';
 
+        // Redireciona para o painel principal
+        window.location.href = '/dashboard.html';
+
     } catch (erro) {
 
         mensagem.textContent =

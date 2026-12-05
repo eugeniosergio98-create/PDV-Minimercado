@@ -93,3 +93,34 @@ body {
 .conteudo h2 {
     margin-bottom: 15px;
 }
+
+
+/* Opções do menu lateral */
+#menuPrincipal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item-menu {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+
+    background-color: #242424;
+    border-left: 4px solid transparent;
+    border-radius: 4px;
+
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.item-menu:hover {
+    background-color: #087e8b;
+    border-left-color: #f58220;
+    padding-left: 22px;
+}

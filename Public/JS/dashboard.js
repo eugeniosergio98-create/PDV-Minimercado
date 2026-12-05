@@ -22,9 +22,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 throw new Error('Não foi possível consultar a sessão.');
             }
 
-            const usuario = await resposta.json();
+            const dados = await resposta.json();
 
-            // Exibe os dados do usuário
+            // Obtém os dados do usuário
+            const usuario = dados.usuario;
+
+            // Exibe os dados no cabeçalho
             nomeUsuario.textContent = usuario.nome_usuario;
             perfilUsuario.textContent = usuario.nome_perfil;
 
