@@ -1,0 +1,95 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #142b45, #087e8b);
+    color: #222;
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    width: 100%;
+    min-height: 100px;
+    background-color: #000;
+    border-bottom: 5px solid #f58220;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 25px;
+}
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.identidade img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.identidade h1 {
+    color: #fff;
+    font-size: 22px;
+}
+
+/* Usuário conectado */
+.usuario-logado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #fff;
+}
+
+#btnSair {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #e31e24;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Estrutura principal */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 105px);
+}
+
+/* Menu lateral */
+.menu-lateral {
+    width: 250px;
+    background-color: #171717;
+    color: #fff;
+    padding: 25px 15px;
+}
+
+.menu-lateral h2 {
+    font-size: 16px;
+    color: #f58220;
+    margin-bottom: 25px;
+}
+
+/* Conteúdo central */
+.conteudo {
+    flex: 1;
+    padding: 30px;
+    background: transparent;
+    color: #fff;
+}
+
+.conteudo h2 {
+    margin-bottom: 15px;
+}
