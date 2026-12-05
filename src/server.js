@@ -159,6 +159,30 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
+
+// Rota para encerrar a sessão do usuário
+app.post('/api/logout', exigirAutenticacao, (req, res) => {
+
+    req.session.destroy((erro) => {
+
+        if (erro) {
+            return res.status(500).json({
+                mensagem: 'Erro ao encerrar a sessão.'
+            });
+        }
+
+        res.clearCookie('connect.sid', {
+            httpOnly: true,
+            sameSite: 'lax',
+            secure: false
+        });
+
+        return res.json({
+            mensagem: 'Sessão encerrada com sucesso!'
+        });
+    });
+});
+
 // Consulta os dados do usuário autenticado
 app.get('/api/sessao', exigirAutenticacao, (req, res) => {
 

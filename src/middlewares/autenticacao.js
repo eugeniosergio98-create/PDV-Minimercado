@@ -26,15 +26,19 @@ function exigirPerfil(...perfisPermitidos) {
             });
         }
 
-        const perfilUsuario = req.session.usuario.id_perfil;
+       const perfilUsuario = req.session.usuario.id_perfil;
 
-        // Confere se o perfil está autorizado
-        if (!perfisPermitidos.includes(perfilUsuario)) {
-            return res.status(403).json({
-                mensagem: 'Você não possui permissão para acessar este recurso.'
-            });
-        }
+// Administrador possui acesso completo às rotas protegidas por perfil
+if (perfilUsuario === 1) {
+    return next();
+}
 
+// Confere se o perfil está autorizado
+if (!perfisPermitidos.includes(perfilUsuario)) {
+    return res.status(403).json({
+        mensagem: 'Você não possui permissão para acessar este recurso.'
+    });
+}
         next();
     };
 }
