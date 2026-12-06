@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDV - Mercantil Cruzeiro Frios | Vendas</title>
+
+    <link rel="stylesheet" href="css/vendas.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho-vendas">
+
+        <div class="identidade">
+            <img src="img/logo-cruzeiro.jpg"
+                 alt="Mercantil Cruzeiro Frios">
+
+            <h1>Mercantil Cruzeiro Frios</h1>
+        </div>
+
+        <div class="dados-operador">
+            <span id="nomeOperador">Carregando operador...</span>
+            <span id="perfilOperador"></span>
+
+            <button id="btnVoltar">Voltar ao painel</button>
+        </div>
+
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="container-vendas">
+
+        <!-- Identificação da venda -->
+        <section class="identificacao-venda">
+
+            <div class="campo-codigo">
+    <label for="codigoBarras">Código de barras / Produto</label>
+
+    <div class="pesquisa-produto">
+        <input
+            type="text"
+            id="codigoBarras"
+            placeholder="Leia o código ou digite o nome do produto..."
+            autocomplete="off"
+            autofocus
+        >
+
+        <div
+            id="resultadosPesquisa"
+            class="resultados-pesquisa"
+        ></div>
+    </div>
+</div>
+
+            <div class="campo-cliente">
+                <label for="cliente">Cliente</label>
+
+                <input
+                    type="text"
+                    id="cliente"
+                    placeholder="Consumidor padrão"
+                >
+            </div>
+
+        </section>
+
+        <!-- Lista de produtos -->
+        <section class="lista-produtos">
+
+            <h2>Produtos da venda</h2>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Descrição do produto</th>
+                            <th>Quantidade</th>
+                            <th>Valor unitário</th>
+                            <th>Subtotal</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaItensVenda">
+
+                        <!-- Produtos serão adicionados pelo JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Resumo da venda -->
+        <section class="resumo-venda">
+
+            <div class="quantidade-itens">
+                <span>Quantidade de itens</span>
+                <strong id="quantidadeItens">0</strong>
+            </div>
+
+            <div class="total-venda">
+                <span>TOTAL DA VENDA</span>
+                <strong id="valorTotal">R$ 0,00</strong>
+            </div>
+
+        </section>
+
+        <!-- Botões de operação -->
+        <section class="acoes-venda">
+
+            <button id="btnPagamento" class="btn-pagamento">
+                Formas de pagamento
+            </button>
+
+            <button id="btnFinalizar" class="btn-finalizar">
+                Finalizar venda
+            </button>
+
+            <button id="btnCancelar" class="btn-cancelar">
+                Cancelar venda
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="js/vendas.js"></script>
+
+</body>
+</html>

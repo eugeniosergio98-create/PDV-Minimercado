@@ -255,7 +255,53 @@ app.get('/api/teste/financeiro',
     }
 );
 
+// PESQUISA DE PRODUTOS PARA O PDV
+app.get('/api/produtos/buscar', exigirAutenticacao, async (req, res) => {
 
+    try {
+
+        const termo = (req.query.termo || '').trim();
+
+        // Exige pelo menos dois caracteres
+        if (termo.length < 2) {
+            return res.json([]);
+        }
+
+        const pool = await conectarBanco();
+
+        const resultado = await pool.request()
+            .input('termo', sql.VarChar(120), termo)
+            .input('codigo', sql.VarChar(30), termo)
+            .query(`
+                SELECT TOP 20
+                    id_produto,
+                    codigo_interno,
+                    cod_barra,
+                    nome_produto,
+                    preco_venda
+                FROM PRODUTO
+                WHERE ativo = 1
+                  AND (
+                      nome_produto LIKE '%' + @termo + '%'
+                      OR codigo_interno = @termo
+                      OR cod_barra = @codigo
+                  )
+                ORDER BY nome_produto;
+            `);
+
+        return res.json(resultado.recordset);
+
+    } catch (erro) {
+
+        console.error('Erro ao pesquisar produtos:', erro);
+
+        return res.status(500).json({
+            mensagem: 'Erro ao pesquisar produtos.'
+        });
+
+    }
+
+});
 
 // Inicia o servidor
 app.listen(PORT, () => {
