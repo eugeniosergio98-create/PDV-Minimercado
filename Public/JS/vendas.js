@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // PESQUISA PRODUTOS NO BANCO
-    async function pesquisarProdutos(termo) {
+    async function pesquisarProdutos(termo, leituraAutomatica = false) {
 
         if (termo.length < 2) {
             resultados.style.display = 'none';
@@ -194,6 +194,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             const produtos = await resposta.json();
+
+            // LEITURA AUTOMÁTICA PELO CÓDIGO DE BARRAS
+            if (leituraAutomatica) {
+
+                const produtoExato = produtos.find(produto =>
+                    produto.cod_barra === termo
+                );
+
+                if (produtoExato) {
+                    adicionarProduto(produtoExato);
+                    return;
+                }
+            }
 
             resultados.innerHTML = '';
 
@@ -252,6 +265,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         temporizadorPesquisa = setTimeout(() => {
             pesquisarProdutos(termo);
         }, 300);
+
+    });
+
+    // INCLUSÃO AUTOMÁTICA QUANDO O LEITOR ENVIA ENTER
+    campoBusca.addEventListener('keydown', event => {
+
+        if (event.key === 'Enter') {
+
+            event.preventDefault();
+
+            clearTimeout(temporizadorPesquisa);
+
+            const codigo = campoBusca.value.trim();
+
+            if (codigo.length >= 2) {
+                pesquisarProdutos(codigo, true);
+            }
+
+        }
 
     });
 
